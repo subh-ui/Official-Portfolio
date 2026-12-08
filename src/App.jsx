@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -9,11 +9,26 @@ import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import "./App.css";
 
+const pageTitles = {
+  "/": "Subhrajeet Biswas | Developer Portfolio",
+  "/about": "About | Subhrajeet Biswas",
+  "/skills": "Skills | Subhrajeet Biswas",
+  "/projects": "Projects | Subhrajeet Biswas",
+  "/contact": "Contact | Subhrajeet Biswas",
+};
+
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: previousPath.current !== pathname && !reducedMotion ? "smooth" : "auto",
+    });
+    previousPath.current = pathname;
+    document.title = pageTitles[pathname] || "Page Not Found | Subhrajeet Biswas";
   }, [pathname]);
 
   return null;
@@ -25,7 +40,7 @@ function NotFound() {
       <span className="eyebrow">404 · PAGE NOT FOUND</span>
       <h1>This page wandered off.</h1>
       <p>The page you’re looking for doesn’t exist or may have moved.</p>
-      <a className="button button-primary" href="/">Back to home</a>
+      <Link className="button button-primary" to="/">Back to home</Link>
     </main>
   );
 }

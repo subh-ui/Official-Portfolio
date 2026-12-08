@@ -14,7 +14,7 @@ export default function Projects() {
         {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
       </section>
       <div className="all-projects-wrap">
-        <a className="button button-outline" href="https://github.com/subh-ui?tab=repositories" target="_blank" rel="noreferrer">
+        <a className="button button-outline" href="https://github.com/subh-ui?tab=repositories" target="_blank" rel="noopener noreferrer">
           Explore all projects <ArrowUpRight size={18} />
         </a>
       </div>

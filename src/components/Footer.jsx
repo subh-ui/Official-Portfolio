@@ -24,7 +24,7 @@ export default function Footer() {
         </nav>
         <div className="social-links">
           {socials.map(({ href, label, Icon }) => (
-            <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
               <Icon size={20} weight="regular" />
             </a>
           ))}

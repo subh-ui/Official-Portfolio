@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import { NavLink } from "react-router-dom";
 
@@ -12,6 +12,19 @@ const links = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    function closeOnEscape(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
@@ -21,6 +34,7 @@ export default function Navbar() {
           <span>Subhrajeet<span className="brand-surname"> Biswas</span></span>
         </NavLink>
         <button
+          ref={toggleRef}
           className="menu-toggle"
           type="button"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -48,7 +62,7 @@ export default function Navbar() {
             className="button button-small button-outline nav-resume"
             href="https://drive.google.com/file/d/1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj/view?usp=drivesdk"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Resume <span aria-hidden="true">↗</span>
           </a>

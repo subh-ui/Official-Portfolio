@@ -1,65 +1,108 @@
-# 💼 Subhrajeet Biswas – Official Portfolio
+# Subhrajeet Biswas | Developer Portfolio
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+A responsive personal portfolio built with the existing React and Vite application. It presents Subhrajeet's background, skills and selected projects, displays live public GitHub statistics, and provides a contact form backed by a Node.js SMTP service.
 
-Welcome to the official personal portfolio website of **Subhrajeet Biswas**. This responsive web app showcases my skills, projects, and contact information. It is built using **React**, **Tailwind CSS**, and **Vite** for a fast and modern development experience.
+## Features
 
----
+- Responsive home, about, skills, projects and contact pages with a working not-found route.
+- Accessible mobile navigation, route-aware page titles, keyboard focus styles and reduced-motion support.
+- Live GitHub profile statistics, including all public repositories and their stars; refreshed every five minutes.
+- Verified project links only. Cards without a verified public project repository do not show an active repository button.
+- Contact form with client/server validation, rate limiting, and SMTP delivery through Nodemailer.
+- Helmet security headers, origin-restricted CORS, bounded JSON requests and server-side secret configuration.
+- Production Express server can serve the built Vite application and the contact API together.
 
-## 🔗 Live Demo
+## Technology
 
-[Visit Portfolio Website](https://your-deployment-url.com) <!-- Replace this with actual link after deploying -->
+- React 19, React Router DOM, Vite 7 and Tailwind CSS 4
+- Phosphor Icons
+- Express 5, Helmet, express-rate-limit, Nodemailer and dotenv
+- Google Fonts: Space Grotesk and DM Sans
 
----
+## Project structure
 
-## 📸 Preview
-
-![Portfolio Preview](https://via.placeholder.com/800x400?text=Project+Screenshot) <!-- Optional: Add screenshot of your homepage -->
-
----
-
-## 🧑‍💻 About Me
-
-I’m a passionate Web Developer focused on building clean, responsive, and accessible web applications. I love working with modern technologies like React, Tailwind, and APIs to deliver engaging digital experiences.
-
----
-
-## 🚀 Tech Stack
-
-- ⚛️ React.js
-- ⚡ Vite
-- 🎨 Tailwind CSS
-- 🔗 React Router DOM (future ready)
-- 📦 npm
-- 🛠 Git & GitHub
-
----
-
-## 📂 Project Structure
-
-```bash
-├── public/
+```text
+.
+├── public/                 # Static assets and favicon
+├── server/
+│   └── index.js            # Express API and production static-file server
 ├── src/
-│   ├── assets/               # Images & profile photo
-│   ├── App.jsx               # Main portfolio layout
-│   ├── main.jsx              # React entry point
-│   └── index.css             # Global styles including Tailwind
+│   ├── assets/             # Existing profile and project images
+│   ├── components/         # Navbar, footer, project card and GitHub stats
+│   ├── data/               # Project and skills data
+│   ├── pages/              # Home, About, Skills, Projects and Contact
+│   ├── App.css             # Shared component and page styles
+│   ├── App.jsx             # Routes, route titles and scroll handling
+│   ├── index.css           # Global design tokens and base styles
+│   └── main.jsx            # React entry point
+├── .env.example            # Backend SMTP configuration template
+├── index.html              # SEO and social metadata
 ├── package.json
-├── tailwind.config.js
-├── postcss.config.js
-├── vite.config.js
-└── README.md
+└── vite.config.js          # Local API proxy
+```
 
-🧩 Features
+## Installation
 
-🌐 Responsive design for mobile, tablet, and desktop
+Use Node.js 20.19+ or 22.12+ and npm.
 
-🖼️ Personal bio with image
+```sh
+npm install
+```
 
-⚙️ Skills with icon-based tech stack
+## Local development
 
-📁 Project showcase (MyPortfolio & WeatherAPI)
+Copy `.env.example` to `.env` and configure the SMTP values described below. Start the API and frontend in separate terminals:
 
-📬 Social media links
+```sh
+npm run server
+npm run dev
+```
 
-💫 Smooth animations and transitions
+Vite runs at `http://localhost:5173` and proxies `/api` requests to the Express server at `http://localhost:5000`. The API starts without SMTP credentials, but valid form submissions receive a configuration error until credentials are set.
+
+Available commands:
+
+```sh
+npm run dev       # Vite development server
+npm run server    # Express API
+npm run build     # Production frontend build
+npm run preview   # Preview the Vite build
+npm run lint      # ESLint
+```
+
+## SMTP configuration
+
+The Express server reads these values from `.env`. Never add real credentials to source control or frontend variables.
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Express listening port (default: `5000`) |
+| `CLIENT_ORIGIN` | Exact browser origin allowed to call the API |
+| `SMTP_HOST` | SMTP server hostname |
+| `SMTP_PORT` | SMTP server port; Gmail commonly uses `587` |
+| `SMTP_SECURE` | `true` for implicit TLS, `false` for STARTTLS |
+| `SMTP_USER` | SMTP account username |
+| `SMTP_PASS` | SMTP password or provider app password |
+| `MAIL_FROM` | Sender address accepted by the SMTP provider |
+| `MAIL_TO` | Receiving address for portfolio messages |
+
+For Gmail, use an app password when required by the account's security settings. Keep the sender address consistent with the authenticated SMTP account. The API returns success only after Nodemailer reports that the configured recipient was accepted by the SMTP server; successful SMTP acceptance does not guarantee final inbox placement.
+
+## Production and deployment
+
+Build the frontend and run the Express server to serve both the static site and contact endpoint from one origin:
+
+```sh
+npm run build
+npm run server
+```
+
+Set `NODE_ENV=production` in the deployment environment and provide the SMTP variables securely through the host's environment configuration. Set `CLIENT_ORIGIN` to the exact public frontend origin. The production server serves `dist/` when it exists; deploy the Node.js server alongside that build.
+
+For a separately hosted frontend and API, set `VITE_API_BASE_URL` to the API's HTTPS origin at frontend build time, and set the API's `CLIENT_ORIGIN` to the frontend origin. The API allows only that configured origin. Do not put SMTP variables in any `VITE_` variable.
+
+Static-only hosts such as GitHub Pages cannot run this Node.js SMTP backend. Deploy the Express service to a Node.js-capable host for email delivery.
+
+## GitHub statistics
+
+The home page fetches public data from the GitHub REST API without an access token. It follows the repositories endpoint's `Link` pagination header to total stars across every public repository. GitHub's unauthenticated API rate limit may temporarily prevent refreshes; the page retains its last successful statistics and shows a retry or stale-data message.

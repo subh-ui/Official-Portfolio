@@ -5,26 +5,77 @@ const PROFILE_URL = "https://api.github.com/users/subh-ui";
 const REPOS_URL = "https://api.github.com/users/subh-ui/repos?per_page=100&sort=updated";
 const REFRESH_INTERVAL = 5 * 60 * 1000;
 
-async function fetchGitHubData(signal) {
-  const [profileResponse, reposResponse] = await Promise.all([
-    fetch(PROFILE_URL, { signal }),
-    fetch(REPOS_URL, { signal }),
-  ]);
-  if (!profileResponse.ok || !reposResponse.ok) {
-    if (profileResponse.status === 403 || reposResponse.status === 403) {
-      throw new Error("GitHub is rate-limiting requests. Please try again in a few minutes.");
-    }
-    throw new Error("GitHub profile data is temporarily unavailable. Please try again shortly.");
+function getRateLimitMessage(response) {
+  if (response.status !== 403 && response.status !== 429) return null;
+  if (response.headers.get("x-ratelimit-remaining") !== "0") {
+    return "GitHub is temporarily limiting requests. Please try again in a few minutes.";
   }
-  const [profile, repos] = await Promise.all([profileResponse.json(), reposResponse.json()]);
-  if (!Array.isArray(repos)) throw new Error("GitHub returned an unexpected repository response.");
+  const reset = Number(response.headers.get("x-ratelimit-reset"));
+  if (!Number.isFinite(reset) || reset <= 0) {
+    return "GitHub's API rate limit has been reached. Please try again later.";
+  }
+  const minutes = Math.max(1, Math.ceil((reset * 1000 - Date.now()) / 60000));
+  return `GitHub's API rate limit has been reached. Please try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`;
+}
+
+async function fetchJson(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) {
+    throw new Error(
+      getRateLimitMessage(response) ||
+      "GitHub profile data is temporarily unavailable. Please try again shortly.",
+    );
+  }
+  return { body: await response.json(), response };
+}
+
+function getNextPage(linkHeader) {
+  const nextLink = linkHeader?.split(",").find((link) => /;\s*rel="next"/.test(link));
+  return nextLink?.match(/<([^>]+)>/)?.[1] || null;
+}
+
+async function fetchRepositories(signal) {
+  const repositories = [];
+  let pageUrl = REPOS_URL;
+
+  while (pageUrl) {
+    const { body, response } = await fetchJson(pageUrl, signal);
+    if (!Array.isArray(body)) {
+      throw new Error("GitHub returned an unexpected repository response.");
+    }
+    repositories.push(...body);
+    pageUrl = getNextPage(response.headers.get("link"));
+  }
+
+  return repositories;
+}
+
+async function fetchGitHubData(signal) {
+  const [profileResult, repositories] = await Promise.all([
+    fetchJson(PROFILE_URL, signal),
+    fetchRepositories(signal),
+  ]);
+  const profile = profileResult.body;
+  if (
+    typeof profile.login !== "string" ||
+    !Number.isFinite(profile.public_repos) ||
+    !Number.isFinite(profile.followers) ||
+    !Number.isFinite(profile.following)
+  ) {
+    throw new Error("GitHub returned an unexpected profile response.");
+  }
+
   return {
     avatar: profile.avatar_url,
     username: profile.login,
     repositories: profile.public_repos,
     followers: profile.followers,
     following: profile.following,
-    stars: repos.reduce((sum, repo) => sum + (Number(repo.stargazers_count) || 0), 0),
+    stars: repositories.reduce(
+      (sum, repository) => sum + (Number(repository.stargazers_count) || 0),
+      0,
+    ),
+    updatedAt: Date.now(),
   };
 }
 
@@ -37,14 +88,30 @@ function Stat({ label, value }) {
   );
 }
 
+function formatUpdatedAt(timestamp) {
+  return new Intl.DateTimeFormat(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(timestamp);
+}
+
 export default function GitHubStats() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
     let active = true;
-    const refresh = async () => {
+    let inFlight = false;
+    let currentController = null;
+
+    async function refresh() {
+      if (inFlight) return;
+      inFlight = true;
+      const controller = new AbortController();
+      currentController = controller;
+      if (active) setRefreshing(true);
       try {
         const nextData = await fetchGitHubData(controller.signal);
         if (active) {
@@ -52,42 +119,61 @@ export default function GitHubStats() {
           setError("");
         }
       } catch (requestError) {
-        if (active && requestError.name !== "AbortError") setError(requestError.message);
+        controller.abort();
+        if (active && requestError.name !== "AbortError") {
+          setError(
+            requestError instanceof Error
+              ? requestError.message
+              : "GitHub profile data is temporarily unavailable. Please try again shortly.",
+          );
+        }
+      } finally {
+        controller.abort();
+        if (currentController === controller) currentController = null;
+        inFlight = false;
+        if (active) setRefreshing(false);
       }
-    };
+    }
+
     refresh();
     const intervalId = window.setInterval(refresh, REFRESH_INTERVAL);
     return () => {
       active = false;
-      controller.abort();
+      currentController?.abort();
       window.clearInterval(intervalId);
     };
-  }, []);
+  }, [retryCount]);
 
   return (
-    <aside className="github-card" aria-label="Live GitHub profile statistics">
+    <aside className="github-card" aria-label="Live GitHub profile statistics" aria-busy={refreshing}>
       <div className="github-card-top">
         <div className="github-card-label"><GithubLogo size={19} /> GITHUB PROFILE</div>
-        <span className="live-status"><span /> LIVE SYNC</span>
+        <span className={`live-status${error && data ? " live-status-stale" : ""}`}>
+          <span /> {error && data ? "SYNC ISSUE" : refreshing ? "SYNCING" : "LIVE SYNC"}
+        </span>
       </div>
       {data ? (
         <>
-          <a className="github-profile" href="https://github.com/subh-ui" target="_blank" rel="noreferrer">
+          <a className="github-profile" href="https://github.com/subh-ui" target="_blank" rel="noopener noreferrer">
             <img src={data.avatar} alt={`${data.username} GitHub avatar`} />
             <span><strong>@{data.username}</strong><small>Public profile</small></span>
             <ArrowSquareOut size={18} />
           </a>
           <div className="stats-grid">
-            <Stat label="Repositories" value={data.repositories} />
+            <Stat label="Public repositories" value={data.repositories} />
             <Stat label="Followers" value={data.followers} />
             <Stat label="Following" value={data.following} />
-            <Stat label="Total stars" value={data.stars} />
+            <Stat label="Total public stars" value={data.stars} />
           </div>
+          {error && <p className="stats-refresh-error" role="status">{error} Showing the last successful sync.</p>}
+          <p className="stats-updated">Last updated {formatUpdatedAt(data.updatedAt)}</p>
         </>
       ) : error ? (
         <div className="stats-error" role="status">
           <p>{error}</p>
-          <a href="https://github.com/subh-ui" target="_blank" rel="noreferrer">Visit GitHub profile <ArrowSquareOut size={15} /></a>
+          <button className="stats-retry" type="button" onClick={() => setRetryCount((count) => count + 1)}>
+            Try again
+          </button>
         </div>
       ) : (
         <div className="stats-loading" aria-label="Loading GitHub statistics">
@@ -95,7 +181,7 @@ export default function GitHubStats() {
           <div className="skeleton-stats"><i /><i /><i /><i /></div>
         </div>
       )}
-      <a className="github-visit-link" href="https://github.com/subh-ui" target="_blank" rel="noreferrer">
+      <a className="github-visit-link" href="https://github.com/subh-ui" target="_blank" rel="noopener noreferrer">
         View GitHub profile <span aria-hidden="true">↗</span>
       </a>
     </aside>

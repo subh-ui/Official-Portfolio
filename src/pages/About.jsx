@@ -26,7 +26,7 @@ export default function About() {
             I&apos;m Subhrajeet Biswas, a student and aspiring full-stack developer who enjoys turning ideas into useful digital products. I work across web technologies, APIs and databases, learning by building practical projects. I value clean interfaces, thoughtful problem-solving and continuous improvement, and I&apos;m always excited to collaborate, explore emerging tools and create technology that makes everyday tasks simpler.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href={resumeUrl} target="_blank" rel="noreferrer">View resume <ArrowDown size={17} /></a>
+            <a className="button button-primary" href={resumeUrl} target="_blank" rel="noopener noreferrer">View resume <ArrowDown size={17} /></a>
             <Link className="button button-outline" to="/contact">Get in touch <ArrowRight size={17} /></Link>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">Explore my projects <ArrowRight size={18} /></Link>
-            <a className="button button-text" href={resumeUrl} target="_blank" rel="noreferrer">Download resume <ArrowDown size={17} /></a>
+            <a className="button button-text" href={resumeUrl} target="_blank" rel="noopener noreferrer">Download resume <ArrowDown size={17} /></a>
           </div>
           <div className="hero-profile">
             <img src={profilePic} alt="Subhrajeet Biswas" />
@@ -29,8 +29,8 @@ export default function Home() {
             <span className="location"><MapPin size={16} /> India</span>
           </div>
           <div className="hero-socials">
-            <a href="https://github.com/subh-ui" target="_blank" rel="noreferrer"><GithubLogo size={18} /> GitHub</a>
-            <a href="https://www.linkedin.com/in/subhrajeet-biswas-79a415237" target="_blank" rel="noreferrer"><LinkedinLogo size={18} /> LinkedIn</a>
+            <a href="https://github.com/subh-ui" target="_blank" rel="noopener noreferrer"><GithubLogo size={18} /> GitHub</a>
+            <a href="https://www.linkedin.com/in/subhrajeet-biswas-79a415237" target="_blank" rel="noopener noreferrer"><LinkedinLogo size={18} /> LinkedIn</a>
           </div>
         </div>
         <div className="hero-aside">

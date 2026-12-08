@@ -12,12 +12,12 @@ import {
 
 export const skillGroups = [
   {
-    title: "Frontend",
+    title: "Frontend Development",
     icon: Code,
     skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Responsive Web Design"],
   },
   {
-    title: "Backend",
+    title: "Backend Development",
     icon: TerminalWindow,
     skills: ["PHP", "Node.js", "Express.js", "REST APIs"],
   },
@@ -27,9 +27,9 @@ export const skillGroups = [
     skills: ["MySQL", "Database Design"],
   },
   {
-    title: "Tools & platforms",
+    title: "Tools and Platforms",
     icon: GitBranch,
-    skills: ["Git", "GitHub", "VS Code", "Vite", "AWS Fundamentals"],
+    skills: ["Git", "GitHub", "Visual Studio Code", "Vite", "AWS Fundamentals"],
   },
 ];
 
@@ -48,7 +48,7 @@ export const skillIcons = {
   "Database Design": Database,
   Git: GitBranch,
   GitHub: GithubLogo,
-  "VS Code": Code,
+  "Visual Studio Code": Code,
   Vite: Lightning,
   "AWS Fundamentals": Cloud,
 };

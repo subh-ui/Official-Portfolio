@@ -7,7 +7,7 @@ export default function ProjectCard({ project }) {
       <div className="project-card-top">
         <div className="project-icon"><Icon size={26} weight="regular" /></div>
         {repository ? (
-          <a className="project-open" href={repository} target="_blank" rel="noreferrer" aria-label={`Open ${name} repository`}>
+          <a className="project-open" href={repository} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name} repository`}>
             <ArrowUpRight size={20} />
           </a>
         ) : <span className="project-open project-open-muted" aria-hidden="true"><ArrowUpRight size={20} /></span>}
@@ -19,7 +19,7 @@ export default function ProjectCard({ project }) {
         {technologies.map((technology) => <span key={technology}>{technology}</span>)}
       </div>
       {repository ? (
-        <a className="project-repo-link" href={repository} target="_blank" rel="noreferrer">
+        <a className="project-repo-link" href={repository} target="_blank" rel="noopener noreferrer">
           <GithubLogo size={18} /> Visit GitHub Repository <ArrowUpRight size={16} />
         </a>
       ) : (

@@ -3,7 +3,7 @@ import { Buildings, CloudSun, Globe } from "@phosphor-icons/react";
 export const projects = [
   {
     name: "UNCHARTED",
-    category: "Campus Management System",
+    category: "Campus Lost and Found Management System",
     description:
       "UNCHARTED is a campus lost-and-found management platform designed to connect students and college administrators through verified reports, claim management and a transparent recovery workflow.",
     technologies: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
@@ -26,6 +26,6 @@ export const projects = [
       "A weather application that integrates an external weather API to retrieve and display current weather information through a simple and responsive interface.",
     technologies: ["JavaScript", "REST API", "HTML", "CSS"],
     icon: CloudSun,
-    repository: null,
+    repository: "https://github.com/subh-ui/API-Mini-Projects/tree/main/WeatherApi",
   },
 ];
