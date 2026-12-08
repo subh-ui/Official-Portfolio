@@ -45,10 +45,14 @@
 }
 
 .brand-mark {
+  display: inline-flex;
   width: 36px;
   height: 36px;
+  align-items: baseline;
+  justify-content: center;
   border-radius: 12px;
   font-size: 16px;
+  line-height: 1;
 }
 
 .brand-mark span,
