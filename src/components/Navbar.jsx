@@ -30,7 +30,7 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="navbar page-shell" aria-label="Main navigation">
         <NavLink to="/" className="brand" aria-label="Subhrajeet Biswas home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">S<span>.</span></span>
+          <img className="brand-icon" src="/favicon.svg" alt="" />
           <span>Subhrajeet<span className="brand-surname"> Biswas</span></span>
         </NavLink>
         <button

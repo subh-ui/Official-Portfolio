@@ -18,7 +18,7 @@ export default function About() {
         <p>A little context about the person behind the projects.</p>
       </section>
       <section className="about-copy">
-        <div className="about-mark">SB<span>.</span></div>
+        <div className="about-mark"><span>SB<span>.</span></span></div>
         <div>
           <span className="eyebrow">HELLO, I&apos;M SUBHRAJEET</span>
           <h2>Student, developer, and lifelong learner.</h2>

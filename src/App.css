@@ -33,7 +33,6 @@
   letter-spacing: -0.02em;
 }
 
-.brand-mark,
 .about-mark {
   display: grid;
   place-items: center;
@@ -44,18 +43,14 @@
   font-weight: 700;
 }
 
-.brand-mark {
-  display: inline-flex;
+.brand-icon {
+  display: block;
   width: 36px;
   height: 36px;
-  align-items: baseline;
-  justify-content: center;
   border-radius: 12px;
-  font-size: 16px;
-  line-height: 1;
+  object-fit: cover;
 }
 
-.brand-mark span,
 .footer-name span,
 .about-mark span {
   color: var(--color-accent);
