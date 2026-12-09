@@ -75,7 +75,12 @@ export default function Contact() {
           message: form.message.trim(),
         }),
       });
-      const result = await response.json();
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("Unable to reach the email service. Please try again later.");
+      }
       if (!response.ok) {
         throw new Error(result.error || "Your message could not be sent. Please try again.");
       }
