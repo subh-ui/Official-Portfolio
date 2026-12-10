@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, GithubLogo, LinkedinLogo, MapPin, Sparkle } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
-import profilePic from "../assets/profile_pic.jpg";
+import profilePic from "../assets/profile_pic_event.png";
 import GitHubStats from "../components/GitHubStats.jsx";
 
 const resumeUrl = "https://drive.google.com/file/d/1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj/view?usp=drivesdk";
