@@ -6,7 +6,7 @@ A responsive personal portfolio built with the existing React and Vite applicati
 
 - Responsive home, about, skills, projects and contact pages with a working not-found route.
 - Accessible mobile navigation, route-aware page titles, keyboard focus styles and reduced-motion support.
-- Live GitHub profile statistics, including all public repositories and their stars; refreshed every five minutes.
+- Live GitHub profile statistics, including public commits and stars across all public repositories; refreshed every five minutes.
 - Verified project links only. Cards without a verified public project repository do not show an active repository button.
 - Contact form with client/server validation, rate limiting, and SMTP delivery through Nodemailer.
 - Helmet security headers, origin-restricted CORS, bounded JSON requests and server-side secret configuration.
@@ -105,4 +105,4 @@ Static-only hosts such as GitHub Pages cannot run this Node.js SMTP backend. Dep
 
 ## GitHub statistics
 
-The home page fetches public data from the GitHub REST API without an access token. It follows the repositories endpoint's `Link` pagination header to total stars across every public repository. GitHub's unauthenticated API rate limit may temporarily prevent refreshes; the page retains its last successful statistics and shows a retry or stale-data message.
+The home page fetches public data from the GitHub REST API without an access token. It uses commit search to count public commits attributed to the profile and follows the repositories endpoint's `Link` pagination header to total stars across every public repository. GitHub's unauthenticated API rate limit may temporarily prevent refreshes; the page retains its last successful statistics and shows a retry or stale-data message.

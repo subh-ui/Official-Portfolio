@@ -3,6 +3,7 @@ import { ArrowSquareOut, GithubLogo } from "@phosphor-icons/react";
 
 const PROFILE_URL = "https://api.github.com/users/subh-ui";
 const REPOS_URL = "https://api.github.com/users/subh-ui/repos?per_page=100&sort=updated";
+const COMMITS_URL = "https://api.github.com/search/commits?q=author%3Asubh-ui&per_page=1";
 const REFRESH_INTERVAL = 5 * 60 * 1000;
 
 function getRateLimitMessage(response) {
@@ -51,24 +52,26 @@ async function fetchRepositories(signal) {
 }
 
 async function fetchGitHubData(signal) {
-  const [profileResult, repositories] = await Promise.all([
+  const [profileResult, repositories, commitsResult] = await Promise.all([
     fetchJson(PROFILE_URL, signal),
     fetchRepositories(signal),
+    fetchJson(COMMITS_URL, signal),
   ]);
   const profile = profileResult.body;
+  const contributions = commitsResult.body.total_count;
   if (
     typeof profile.login !== "string" ||
-    !Number.isFinite(profile.public_repos) ||
     !Number.isFinite(profile.followers) ||
-    !Number.isFinite(profile.following)
+    !Number.isFinite(profile.following) ||
+    !Number.isFinite(contributions)
   ) {
-    throw new Error("GitHub returned an unexpected profile response.");
+    throw new Error("GitHub returned an unexpected statistics response.");
   }
 
   return {
     avatar: profile.avatar_url,
     username: profile.login,
-    repositories: profile.public_repos,
+    contributions,
     followers: profile.followers,
     following: profile.following,
     stars: repositories.reduce(
@@ -160,7 +163,7 @@ export default function GitHubStats() {
             <ArrowSquareOut size={18} />
           </a>
           <div className="stats-grid">
-            <Stat label="Public repositories" value={data.repositories} />
+            <Stat label="Public commits" value={data.contributions} />
             <Stat label="Followers" value={data.followers} />
             <Stat label="Following" value={data.following} />
             <Stat label="Total public stars" value={data.stars} />
