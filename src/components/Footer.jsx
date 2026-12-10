@@ -32,7 +32,6 @@ export default function Footer() {
       </div>
       <div className="page-shell footer-bottom">
         <span>© {new Date().getFullYear()} Subhrajeet Biswas. All rights reserved.</span>
-        <span>Designed & built with care.</span>
       </div>
     </footer>
   );
