@@ -27,5 +27,6 @@ export const projects = [
     technologies: ["JavaScript", "REST API", "HTML", "CSS"],
     icon: CloudSun,
     repository: "https://github.com/subh-ui/API-Mini-Projects/tree/main/WeatherApi",
+    liveDemo: "https://weatherlivecast.netlify.app/",
   },
 ];
