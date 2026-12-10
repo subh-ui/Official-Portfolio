@@ -1,6 +1,7 @@
 import { ArrowRight } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
-import { skillGroups, skillIcons } from "../data/skills.js";
+import StackIcon from "tech-stack-icons";
+import { skillGroups, skillIcons, skillStackIcons } from "../data/skills.js";
 
 export default function Skills() {
   return (
@@ -20,7 +21,17 @@ export default function Skills() {
             <div className="skill-items">
               {skills.map((skill) => {
                 const Icon = skillIcons[skill];
-                return <div className="skill-item" key={skill}><Icon size={19} /><span>{skill}</span></div>;
+                const stackIcon = skillStackIcons[skill];
+                return (
+                  <div className="skill-item" key={skill}>
+                    {stackIcon ? (
+                      <StackIcon name={stackIcon} variant="dark" className="skill-stack-icon" />
+                    ) : (
+                      <Icon size={19} />
+                    )}
+                    <span>{skill}</span>
+                  </div>
+                );
               })}
             </div>
           </article>

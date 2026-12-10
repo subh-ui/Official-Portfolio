@@ -3,7 +3,6 @@ import {
   Code,
   Database,
   GitBranch,
-  GithubLogo,
   Globe,
   Lightning,
   PaintBrush,
@@ -47,8 +46,23 @@ export const skillIcons = {
   MySQL: Database,
   "Database Design": Database,
   Git: GitBranch,
-  GitHub: GithubLogo,
   "Visual Studio Code": Code,
   Vite: Lightning,
   "AWS Fundamentals": Cloud,
+};
+
+export const skillStackIcons = {
+  HTML5: "html5",
+  CSS3: "css3",
+  JavaScript: "js",
+  "React.js": "react",
+  "Tailwind CSS": "tailwindcss",
+  PHP: "php",
+  "Node.js": "nodejs",
+  MySQL: "mysql",
+  Git: "git",
+  GitHub: "github",
+  "Visual Studio Code": "vscode",
+  Vite: "vitejs",
+  "AWS Fundamentals": "aws",
 };
