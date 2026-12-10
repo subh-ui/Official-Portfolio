@@ -185,7 +185,7 @@ export default function GitHubStats() {
         </div>
       )}
       <a className="github-visit-link" href="https://github.com/subh-ui" target="_blank" rel="noopener noreferrer">
-        View GitHub profile <span aria-hidden="true">↗</span>
+        View GitHub profile
       </a>
     </aside>
   );

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, GithubLogo, LinkedinLogo, MapPin, Sparkle } from "@phosphor-icons/react";
+import { ArrowDown, ArrowRight, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import profilePic from "../assets/profile_pic_event.png";
 import GitHubStats from "../components/GitHubStats.jsx";
@@ -10,7 +10,6 @@ export default function Home() {
     <main>
       <section className="hero page-shell">
         <div className="hero-copy">
-          <span className="eyebrow"><span className="eyebrow-line" /> DEVELOPER · BUILDER · LEARNER</span>
           <h1>Turning ideas into <span>digital experiences.</span></h1>
           <p className="hero-intro">
             Hey, I&apos;m Subhrajeet — a developer who enjoys building useful products, exploring new technologies and solving real-world problems through code.
@@ -36,7 +35,6 @@ export default function Home() {
         <div className="hero-aside">
           <div className="availability"><span /> Available for collaboration</div>
           <GitHubStats />
-          <div className="hero-note"><Sparkle size={17} /> Always curious. Always building.</div>
         </div>
       </section>
       <section className="home-next page-shell">

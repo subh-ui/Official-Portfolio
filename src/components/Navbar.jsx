@@ -64,7 +64,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Resume <span aria-hidden="true">↗</span>
+            Resume
           </a>
         </div>
       </nav>

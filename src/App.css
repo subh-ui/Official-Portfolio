@@ -203,12 +203,6 @@
   line-height: 1.5;
 }
 
-.eyebrow-line {
-  width: 23px;
-  height: 1px;
-  background: var(--color-accent);
-}
-
 .hero h1,
 .page-heading h1 {
   margin: 22px 0 20px;
@@ -546,20 +540,6 @@
 }
 
 .github-visit-link:hover {
-  color: var(--color-accent);
-}
-
-.hero-note {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-  margin-top: 17px;
-  color: var(--color-muted);
-  font-size: 10px;
-}
-
-.hero-note svg {
   color: var(--color-accent);
 }
 
