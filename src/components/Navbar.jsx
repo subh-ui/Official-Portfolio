@@ -59,7 +59,7 @@ export default function Navbar() {
             ))}
           </div>
           <a
-            className="button button-small button-outline nav-resume"
+            className="button button-small button-primary nav-resume"
             href="https://drive.google.com/file/d/1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj/view?usp=drivesdk"
             target="_blank"
             rel="noopener noreferrer"
