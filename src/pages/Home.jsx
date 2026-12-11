@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import profilePic from "../assets/profile_pic_event.png";
 import GitHubStats from "../components/GitHubStats.jsx";
 
-const resumeUrl = "https://drive.google.com/file/d/1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj/view?usp=drivesdk";
+const resumeUrl = "https://drive.google.com/uc?export=download&id=1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">Explore my projects <ArrowRight size={18} /></Link>
-            <a className="button button-text" href={resumeUrl} target="_blank" rel="noopener noreferrer">Download resume <ArrowDown size={17} /></a>
+            <a className="button button-text" href={resumeUrl} download>Download resume <ArrowDown size={17} /></a>
           </div>
           <div className="hero-profile">
             <img src={profilePic} alt="Subhrajeet Biswas" />
