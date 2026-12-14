@@ -90,7 +90,7 @@ For Gmail, use an app password when required by the account's security settings.
 
 ## Production and deployment
 
-Build the frontend and run the Express server to serve both the static site and contact endpoint from one origin:
+For local or self-hosted production, build the frontend and run the Express server to serve both the static site and contact endpoint from one origin:
 
 ```sh
 npm run build
@@ -98,6 +98,12 @@ npm run server
 ```
 
 Set `NODE_ENV=production` in the deployment environment and provide the SMTP variables securely through the host's environment configuration. Set `CLIENT_ORIGIN` to the exact public frontend origin. The production server serves `dist/` when it exists; deploy the Node.js server alongside that build.
+
+### Deploying the frontend and contact API to Vercel
+
+Vercel deploys `api/contact.js` as the `/api/contact` Function. It reuses the Express app and email handling in `server/index.js`; local development can continue using `npm run server`. The SPA rewrite excludes `/api/` so API requests reach the Function instead of `index.html`.
+
+In the Vercel project's environment-variable settings, configure the SMTP variables from the table above and set `CLIENT_ORIGIN` to the exact production site origin. Do not add SMTP credentials to `VITE_` variables. Since the frontend and API share the Vercel origin, `VITE_API_BASE_URL` can remain unset. Redeploy after changing environment variables.
 
 For a separately hosted frontend and API, set `VITE_API_BASE_URL` to the API's HTTPS origin at frontend build time, and set the API's `CLIENT_ORIGIN` to the frontend origin. The API allows only that configured origin. Do not put SMTP variables in any `VITE_` variable.
 
