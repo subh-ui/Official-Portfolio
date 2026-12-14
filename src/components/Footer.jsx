@@ -20,6 +20,7 @@ export default function Footer() {
           <Link to="/about">About</Link>
           <Link to="/skills">Skills</Link>
           <Link to="/projects">Projects</Link>
+          <Link to="/blog">Blog</Link>
           <Link to="/contact">Contact</Link>
         </nav>
         <div className="social-links">

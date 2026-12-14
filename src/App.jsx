@@ -6,6 +6,7 @@ import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Skills from "./pages/Skills.jsx";
 import Projects from "./pages/Projects.jsx";
+import Blog from "./pages/Blog.jsx";
 import Contact from "./pages/Contact.jsx";
 import "./App.css";
 
@@ -14,6 +15,7 @@ const pageTitles = {
   "/about": "About | Subhrajeet Biswas",
   "/skills": "Skills | Subhrajeet Biswas",
   "/projects": "Projects | Subhrajeet Biswas",
+  "/blog": "Blog | Subhrajeet Biswas",
   "/contact": "Contact | Subhrajeet Biswas",
 };
 
@@ -55,6 +57,7 @@ function AppLayout() {
         <Route path="/about" element={<About />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

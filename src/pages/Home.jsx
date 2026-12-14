@@ -1,22 +1,20 @@
-import { ArrowDown, ArrowRight, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react";
+import { ArrowRight, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import profilePic from "../assets/profile_pic_event.png";
 import GitHubStats from "../components/GitHubStats.jsx";
-
-const resumeUrl = "https://drive.google.com/uc?export=download&id=1ofjyYYY4DMGtF8PGHDuOHnJPN_KZXPLj";
 
 export default function Home() {
   return (
     <main>
       <section className="hero page-shell">
         <div className="hero-copy">
-          <h1>Turning ideas into <span>digital experiences.</span></h1>
+          <h1>Subhrajeet <span>Here</span></h1>
           <p className="hero-intro">
-            Hey, I&apos;m Subhrajeet — a developer who enjoys building useful products, exploring new technologies and solving real-world problems through code.
+            A developer who enjoys building useful products, exploring new technologies and solving real-world problems through code.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">Explore my projects <ArrowRight size={18} /></Link>
-            <a className="button button-text" href={resumeUrl} download>Download resume <ArrowDown size={17} /></a>
+            <Link className="button button-text connect-button" to="/contact">Let&apos;s Connect <ArrowRight size={17} /></Link>
           </div>
           <div className="hero-profile">
             <img src={profilePic} alt="Subhrajeet Biswas" />
