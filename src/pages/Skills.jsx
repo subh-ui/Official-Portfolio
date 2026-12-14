@@ -11,7 +11,7 @@ export default function Skills() {
         <h1>Skills & <span>technologies.</span></h1>
         <p>A growing set of tools I use to explore and build useful digital experiences.</p>
       </section>
-      <section className="skills-grid">
+      <section className="skills-grid" aria-label="Skills">
         {skillGroups.map(({ title, icon: GroupIcon, skills }) => (
           <article className="skill-card" key={title}>
             <div className="skill-card-heading">

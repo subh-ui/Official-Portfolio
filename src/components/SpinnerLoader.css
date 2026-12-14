@@ -1,0 +1,63 @@
+.spinner-loader {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--color-muted, #9ba4b2);
+}
+
+.spinner-visual {
+  position: relative;
+  display: block;
+  width: clamp(76px, 18vw, 94px);
+  aspect-ratio: 1;
+}
+
+.spinner-ring {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(196, 243, 107, 0.15);
+  border-radius: 50%;
+  inset: 0;
+  animation: spinner-rotate 3.8s linear infinite;
+  will-change: transform;
+}
+
+.spinner-ring-outer {
+  border-top-color: #c4f36b;
+  border-right-color: rgba(196, 243, 107, 0.42);
+  box-shadow: 0 -2px 12px rgba(196, 243, 107, 0.24);
+}
+
+.spinner-ring-middle {
+  border-color: transparent rgba(196, 243, 107, 0.44) rgba(196, 243, 107, 0.12);
+  inset: 11px;
+  animation-duration: 2.7s;
+  animation-direction: reverse;
+}
+
+.spinner-ring-inner {
+  border-color: rgba(196, 243, 107, 0.12) transparent rgba(196, 243, 107, 0.68);
+  inset: 23px;
+  animation-duration: 1.9s;
+}
+
+.spinner-message {
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner-ring {
+    animation: none;
+    will-change: auto;
+  }
+}

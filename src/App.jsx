@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import SpinnerLoader from "./components/SpinnerLoader.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Skills from "./pages/Skills.jsx";
@@ -48,20 +49,45 @@ function NotFound() {
 }
 
 function AppLayout() {
+  const { pathname } = useLocation();
+  const isLoadingRoute = pathname === "/projects" || pathname === "/skills";
+  const [pageLoading, setPageLoading] = useState(isLoadingRoute);
+
+  useLayoutEffect(() => {
+    if (!isLoadingRoute) {
+      setPageLoading(false);
+      return undefined;
+    }
+
+    setPageLoading(true);
+    const timeoutId = window.setTimeout(() => setPageLoading(false), 700);
+    return () => window.clearTimeout(timeoutId);
+  }, [isLoadingRoute, pathname]);
+
   return (
     <>
       <ScrollToTop />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+      <div
+        className={`route-content${pageLoading ? " route-content-loading" : isLoadingRoute ? " route-content-ready" : ""}`}
+        aria-busy={pageLoading}
+      >
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+        {pageLoading && (
+          <div className="route-loading-overlay">
+            <SpinnerLoader message={pathname === "/skills" ? "Loading skills..." : "Loading projects..."} />
+          </div>
+        )}
+      </div>
     </>
   );
 }

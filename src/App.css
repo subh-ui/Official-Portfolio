@@ -836,6 +836,36 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.route-content-loading > :not(.route-loading-overlay) {
+  visibility: hidden;
+}
+
+.route-loading-overlay {
+  position: fixed;
+  z-index: 19;
+  inset: 77px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+}
+
+.route-content-ready > :not(.route-loading-overlay) {
+  animation: page-data-reveal 320ms ease both;
+}
+
+@keyframes page-data-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .project-card {
   display: flex;
   min-width: 0;
@@ -1390,6 +1420,10 @@ a.project-open:hover {
 
   .navbar {
     min-height: 67px;
+  }
+
+  .route-loading-overlay {
+    top: 68px;
   }
 
   .brand {
