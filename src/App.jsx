@@ -60,7 +60,7 @@ function AppLayout() {
     }
 
     setPageLoading(true);
-    const timeoutId = window.setTimeout(() => setPageLoading(false), 1000);
+    const timeoutId = window.setTimeout(() => setPageLoading(false), 1800);
     return () => window.clearTimeout(timeoutId);
   }, [isLoadingRoute, pathname]);
 
