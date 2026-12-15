@@ -27,6 +27,7 @@ export default function ProjectCard({ project }) {
           src={image || fallbackImage}
           alt={`${name} project preview`}
           loading="lazy"
+          decoding="async"
           onError={handleImageError}
         />
         <div className="project-card-overlay">

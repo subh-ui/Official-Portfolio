@@ -903,7 +903,7 @@
 
 .project-card-image {
   position: relative;
-  height: 190px;
+  height: 210px;
   flex-shrink: 0;
   overflow: hidden;
   background: #171d26;
@@ -914,11 +914,15 @@
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   transition: transform 400ms ease;
 }
 
 .project-card:hover .project-card-image img {
-  transform: scale(1.035);
+  transform: scale(1.012);
 }
 
 .project-card-overlay {
