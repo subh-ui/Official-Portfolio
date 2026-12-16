@@ -19,7 +19,7 @@ export const projects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     icon: Globe,
     image: "/elaraImage.png",
-    repository: null,
+    repository: "https://github.com/subh-ui/AWS-hotel-elara",
     liveDemo: "https://hotelelara.xyz/",
   },
   {
