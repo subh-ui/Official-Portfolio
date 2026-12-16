@@ -17,7 +17,12 @@ export default function Home() {
             <Link className="button button-text connect-button" to="/contact">Let&apos;s Connect <ArrowRight size={17} /></Link>
           </div>
           <div className="hero-profile">
-            <img src={profilePic} alt="Subhrajeet Biswas" />
+            <img
+              src={profilePic}
+              alt="Subhrajeet Biswas"
+              width="1600"
+              height="1599"
+            />
             <div className="hero-profile-info">
               <strong>Subhrajeet Biswas</strong>
               <span>Developer | Builder | Learner</span>

@@ -109,6 +109,14 @@ For a separately hosted frontend and API, set `VITE_API_BASE_URL` to the API's H
 
 Static-only hosts such as GitHub Pages cannot run this Node.js SMTP backend. Deploy the Express service to a Node.js-capable host for email delivery.
 
+## Search engine configuration
+
+The homepage metadata, canonical URL, JSON-LD, `public/robots.txt` and `public/sitemap.xml` use the verified production domain `https://subhuitech.xyz`. Keep the sitemap routes aligned with the public routes in `src/App.jsx` when those routes change.
+
+The Vite build currently sends an empty `#root` in its initial HTML and renders page content in the browser. Metadata is available before JavaScript, but meaningful page content depends on client-side rendering. No prerendering is configured; route indexing therefore relies on crawlers executing the app's JavaScript.
+
+For Google Search Console, verify the `subhuitech.xyz` property, submit `https://subhuitech.xyz/sitemap.xml`, and use URL Inspection for the homepage and public routes after deployment. Confirm that the deployed host serves the repository's robots and sitemap files.
+
 ## GitHub statistics
 
 The home page fetches public data from the GitHub REST API without an access token. It uses commit search to count public commits attributed to the profile and follows the repositories endpoint's `Link` pagination header to total stars across every public repository. GitHub's unauthenticated API rate limit may temporarily prevent refreshes; the page retains its last successful statistics and shows a retry or stale-data message.
