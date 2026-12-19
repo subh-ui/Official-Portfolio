@@ -1,26 +1,24 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import SpinnerLoader from "./components/SpinnerLoader.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
+import Skills from "./pages/Skills.jsx";
 import Projects from "./pages/Projects.jsx";
 import Blog from "./pages/Blog.jsx";
 import Contact from "./pages/Contact.jsx";
 import "./App.css";
 
 const pageTitles = {
-  "/": "Subhrajeet Biswas | Full-Stack Developer Portfolio",
+  "/": "Subhrajeet Biswas | Developer Portfolio",
   "/about": "About | Subhrajeet Biswas",
   "/skills": "Skills | Subhrajeet Biswas",
   "/projects": "Projects | Subhrajeet Biswas",
   "/blog": "Blog | Subhrajeet Biswas",
   "/contact": "Contact | Subhrajeet Biswas",
 };
-
-const siteUrl = "https://subhuitech.xyz";
-const Skills = lazy(() => import("./pages/Skills.jsx"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,28 +31,7 @@ function ScrollToTop() {
       behavior: previousPath.current !== pathname && !reducedMotion ? "smooth" : "auto",
     });
     previousPath.current = pathname;
-    const routePath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-    document.title = pageTitles[routePath] || "Page Not Found | Subhrajeet Biswas";
-    let canonical = document.querySelector('link[rel="canonical"]');
-    let openGraphUrl = document.querySelector('meta[property="og:url"]');
-    if (pageTitles[routePath]) {
-      const canonicalUrl = new URL(routePath, siteUrl).href;
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.rel = "canonical";
-        document.head.append(canonical);
-      }
-      if (!openGraphUrl) {
-        openGraphUrl = document.createElement("meta");
-        openGraphUrl.setAttribute("property", "og:url");
-        document.head.append(openGraphUrl);
-      }
-      canonical.href = canonicalUrl;
-      openGraphUrl.content = canonicalUrl;
-    } else {
-      canonical?.remove();
-      openGraphUrl?.remove();
-    }
+    document.title = pageTitles[pathname] || "Page Not Found | Subhrajeet Biswas";
   }, [pathname]);
 
   return null;
@@ -99,14 +76,7 @@ function AppLayout() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route
-              path="/skills"
-              element={
-                <Suspense fallback={<SpinnerLoader message="Loading skills..." />}>
-                  <Skills />
-                </Suspense>
-              }
-            />
+            <Route path="/skills" element={<Skills />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />
