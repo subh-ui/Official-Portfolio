@@ -12,19 +12,17 @@ export default function ProjectCard({ project }) {
     image,
   } = project;
   const projectUrl = liveDemo || repository;
-  const fallbackImage =
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85";
 
   const handleImageError = (event) => {
-    event.currentTarget.onerror = null;
-    event.currentTarget.src = fallbackImage;
+    event.currentTarget.hidden = true;
+    event.currentTarget.parentElement?.classList.add("project-card-image-fallback");
   };
 
   return (
     <article className="project-card">
       <div className="project-card-image">
         <img
-          src={image || fallbackImage}
+          src={image}
           alt={`${name} project preview`}
           loading="lazy"
           decoding="async"
