@@ -10,7 +10,7 @@ export default function Home() {
         <div className="hero-copy">
           <h1>Subhrajeet <span>Here</span></h1>
           <p className="hero-intro">
-           I’m a BCA student and aspiring full-stack developer. I build web apps like UNCHARTED, a platform that helps students find lost items on campus.
+           I'm a BCA student focused on full-stack development. I built web apps that solve real-world problems, combining responsive web design with custom development.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">Explore my projects <ArrowRight size={18} /></Link>
