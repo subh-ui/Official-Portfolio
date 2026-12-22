@@ -46,7 +46,6 @@ export const skillIcons = {
   MySQL: Database,
   "Database Design": Database,
   Git: GitBranch,
-  "Visual Studio Code": Code,
   Vite: Lightning,
   "AWS Fundamentals": Cloud,
 };
