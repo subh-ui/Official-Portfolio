@@ -10,7 +10,7 @@ export default function Home() {
         <div className="hero-copy">
           <h1>Subhrajeet <span>Here</span></h1>
           <p className="hero-intro">
-            A developer who enjoys building useful products, exploring new technologies and solving real-world problems through code.
+           I’m a BCA student and aspiring full-stack developer. I build web apps like UNCHARTED, a platform that helps students find lost items on campus.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">Explore my projects <ArrowRight size={18} /></Link>
