@@ -28,7 +28,7 @@ export const skillGroups = [
   {
     title: "Tools and Platforms",
     icon: GitBranch,
-    skills: ["Git", "GitHub", "Visual Studio Code", "Vite", "AWS Fundamentals"],
+    skills: ["Git", "GitHub", "Vite", "AWS Fundamentals"],
   },
 ];
 
