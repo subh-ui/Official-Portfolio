@@ -4,11 +4,10 @@ import { projects } from "../data/projects.js";
 
 export default function Projects() {
   return (
-    <main className="page-shell inner-page">
+    <main className="page-shell inner-page projects-page">
       <section className="page-heading">
-        <span className="eyebrow">SELECTED WORK</span>
-        <h1>Things I&apos;ve <span>been building.</span></h1>
-        <p>Experiments and practical projects shaped by curiosity and real-world problems.</p>
+        <h1>Featured <span>Projects</span></h1>
+        <p>Explore my software development projects, including web applications and management systems to API-driven tools.</p>
       </section>
       <section className="projects-grid" aria-label="Projects">
         {projects.map((project) => <ProjectCard key={project.name} project={project} />)}

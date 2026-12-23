@@ -1800,3 +1800,11 @@ a.project-open:hover {
     gap: 10px;
   }
 }
+
+.projects-page {
+  padding-top: 35px;
+}
+
+.projects-page .page-heading h1 {
+  margin-top: 0;
+}
