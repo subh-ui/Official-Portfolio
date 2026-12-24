@@ -32,11 +32,10 @@ const articles = [
 
 export default function Blog() {
   return (
-    <main className="page-shell inner-page">
+    <main className="page-shell inner-page projects-page">
       <section className="page-heading">
-        <span className="eyebrow">NOTES &amp; STORIES</span>
-        <h1>Ideas worth <span>sharing.</span></h1>
-        <p>Practical guides, personal experiences and lessons from the work happening between curiosity and code.</p>
+        <h1>Is <span>It Worth?</span></h1>
+        <p>Personal experiences and lessons from the work revolved my atmosphere.</p>
       </section>
       <section className="blog-grid" aria-label="Articles">
         {articles.map((article) => (
