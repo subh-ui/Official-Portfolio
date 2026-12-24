@@ -1820,8 +1820,8 @@ a.project-open:hover {
 
 .dot-trail span {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--color-accent, #b9ff39);
   opacity: 0;
