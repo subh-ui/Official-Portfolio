@@ -10,7 +10,7 @@ import Projects from "./pages/Projects.jsx";
 import Blog from "./pages/Blog.jsx";
 import Contact from "./pages/Contact.jsx";
 import "./App.css";
-import OrbitCursor from './components/OrbitCursor';
+import DotTrailCursor from './components/DotTrailCursor.jsx';
 
 const pageTitles = {
   "/": "Subhrajeet Biswas | Developer Portfolio",
@@ -67,7 +67,7 @@ function AppLayout() {
 
   return (
     <>
-      <OrbitCursor />
+      <DotTrailCursor />
       <ScrollToTop />
       <Navbar />
       <div
