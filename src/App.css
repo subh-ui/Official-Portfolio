@@ -1827,7 +1827,7 @@ a.project-open:hover {
   opacity: 0;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .dot-trail {
     display: none;
   }

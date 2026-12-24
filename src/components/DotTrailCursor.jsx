@@ -9,17 +9,16 @@ export default function OrbitCursor() {
     let lastX = -1000;
     let lastY = -1000;
 
-    const move = (event) => {
-      if (event.pointerType !== 'mouse') return;
-      if (Math.hypot(event.clientX - lastX, event.clientY - lastY) < 8) return;
+    const drawDot = (x, y) => {
+      if (Math.hypot(x - lastX, y - lastY) < 8) return;
 
-      lastX = event.clientX;
-      lastY = event.clientY;
+      lastX = x;
+      lastY = y;
 
       const dot = dots[index++ % dots.length];
       dot.getAnimations().forEach(animation => animation.cancel());
-      dot.style.left = `${lastX}px`;
-      dot.style.top = `${lastY}px`;
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
 
       dot.animate([
         { opacity: 0.9, transform: 'translate(-50%, -50%) scale(1)' },
@@ -27,9 +26,31 @@ export default function OrbitCursor() {
       ], { duration: 400, easing: 'ease-out' });
     };
 
+    const move = (event) => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        drawDot(event.clientX, event.clientY);
+      }
+    };
+
+    const touch = (event) => {
+      const finger = event.touches[0];
+      if (finger) drawDot(finger.clientX, finger.clientY);
+    };
+
+    const touchStart = (event) => {
+      lastX = -1000;
+      lastY = -1000;
+      touch(event);
+    };
+
     window.addEventListener('pointermove', move);
+    window.addEventListener('touchstart', touchStart, { passive: true });
+    window.addEventListener('touchmove', touch, { passive: true });
+
     return () => {
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('touchstart', touchStart);
+      window.removeEventListener('touchmove', touch);
       dots.forEach(dot => dot.getAnimations().forEach(animation => animation.cancel()));
     };
   }, []);
