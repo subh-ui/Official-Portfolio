@@ -1809,44 +1809,26 @@ a.project-open:hover {
   margin-top: 0;
 }
 
-/* Orbit Cursor */
-.orbit-cursor {
+/* Dot Trail */
+.dot-trail {
   position: fixed;
-  opacity: 0;
-  pointer-events: none;
+  inset: 0;
   z-index: 9999;
-  transition: opacity 0.2s ease;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.orbit-ring {
-  position: relative;
-  animation: cursor-orbit 1.8s linear infinite;
-}
-
-.orbit-ring span {
+.dot-trail span {
   position: absolute;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: #b9ff39;
-}
-
-.orbit-ring span:nth-child(1) {
-  transform: translate(-50%, -50%) rotate(0deg) translateX(13px);
-}
-
-.orbit-ring span:nth-child(2) {
-  transform: translate(-50%, -50%) rotate(120deg) translateX(13px);
-}
-
-.orbit-ring span:nth-child(3) {
-  transform: translate(-50%, -50%) rotate(240deg) translateX(13px);
-}
-
-@keyframes cursor-orbit {
-  to { transform: rotate(360deg); }
+  background: var(--color-accent, #b9ff39);
+  opacity: 0;
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .orbit-cursor { display: none; }
+  .dot-trail {
+    display: none;
+  }
 }
