@@ -5,9 +5,9 @@ import { skillGroups, skillIcons, skillStackIcons } from "../data/skills.js";
 
 export default function Skills() {
   return (
-    <main className="page-shell inner-page">
+    <main className="page-shell inner-page projects-page">
       <section className="page-heading">
-        <span className="eyebrow">MY TOOLKIT</span>
+        <span className="eyebrow">ARMORY</span>
         <h1>Skills & <span>technologies.</span></h1>
         <p>A growing set of tools I use to explore and build useful digital experiences.</p>
       </section>

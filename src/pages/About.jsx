@@ -13,9 +13,9 @@ export default function About() {
   return (
     <main className="page-shell inner-page">
       <section className="page-heading">
-        <span className="eyebrow">A BIT ABOUT ME</span>
+        <span className="eyebrow">CHAMBER OF DEVELOPER</span>
         <h1>Good to meet <span>you.</span></h1>
-        <p>A little context about the person behind the projects.</p>
+        <p>A little context about the person behind the chamber.</p>
       </section>
       <section className="about-copy">
         <div className="about-mark"><span>SB<span>.</span></span></div>

@@ -6,6 +6,7 @@ export default function Projects() {
   return (
     <main className="page-shell inner-page projects-page">
       <section className="page-heading">
+        <span className="eyebrow">VAULT</span>
         <h1>Featured <span>Projects</span></h1>
         <p>Explore my software development projects, including web applications and management systems to API-driven tools.</p>
       </section>

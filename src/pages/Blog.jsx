@@ -34,6 +34,7 @@ export default function Blog() {
   return (
     <main className="page-shell inner-page projects-page">
       <section className="page-heading">
+        <span className="eyebrow">ClOSET</span>
         <h1>Is <span>It Worth?</span></h1>
         <p>Personal experiences and lessons from the work revolved my atmosphere.</p>
       </section>

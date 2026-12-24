@@ -117,7 +117,7 @@ export default function Contact() {
   return (
     <main className="page-shell inner-page">
       <section className="page-heading">
-        <span className="eyebrow">LET&apos;S CONNECT</span>
+        <span className="eyebrow">LET&apos;S UNITE</span>
         <h1>Have something in <span>mind?</span></h1>
         <p>For collaborations, feedback, project enquiries, opportunities or just to say hello.</p>
       </section>
