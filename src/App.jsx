@@ -53,7 +53,8 @@ function AppLayout() {
   const { pathname } = useLocation();
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const isLoadingRoute = normalizedPath === '/projects' || normalizedPath === '/skills';
-
+  const [pageLoading, setPageLoading] = useState(isLoadingRoute);
+  
   useLayoutEffect(() => {
     if (!isLoadingRoute) {
       setPageLoading(false);
