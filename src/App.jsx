@@ -51,8 +51,8 @@ function NotFound() {
 
 function AppLayout() {
   const { pathname } = useLocation();
-  const isLoadingRoute = pathname === "/projects" || pathname === "/skills";
-  const [pageLoading, setPageLoading] = useState(isLoadingRoute);
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const isLoadingRoute = normalizedPath === '/projects' || normalizedPath === '/skills';
 
   useLayoutEffect(() => {
     if (!isLoadingRoute) {
@@ -88,7 +88,7 @@ function AppLayout() {
         <Footer />
         {pageLoading && (
           <div className="route-loading-overlay">
-            <SpinnerLoader message={pathname === "/skills" ? "Loading skills..." : "Loading projects..."} />
+            <SpinnerLoader message={normalizedPath === '/skills' ? 'Loading skills...' : 'Loading projects...'} />
           </div>
         )}
       </div>
