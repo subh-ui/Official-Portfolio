@@ -11,6 +11,7 @@ import Blog from "./pages/Blog.jsx";
 import Contact from "./pages/Contact.jsx";
 import "./App.css";
 import DotTrailCursor from './components/DotTrailCursor.jsx';
+import ScrollToTopButton from './components/ScrollToTopButton.jsx';
 
 const pageTitles = {
   "/": "Subhrajeet Biswas | Developer Portfolio",
@@ -70,6 +71,7 @@ function AppLayout() {
     <>
       <DotTrailCursor />
       <ScrollToTop />
+      <ScrollToTopButton />
       <Navbar />
       <div
         className={`route-content${pageLoading ? " route-content-loading" : isLoadingRoute ? " route-content-ready" : ""}`}
