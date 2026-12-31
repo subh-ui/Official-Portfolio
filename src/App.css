@@ -607,11 +607,20 @@
 
 .home-next {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  align-items: end;
-  gap: 48px;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
   border-top: 1px solid var(--color-border);
-  padding-block: 59px 78px;
+  padding-block: 48px 56px;
+}
+
+.home-portrait {
+  display: block;
+  width: 112px;
+  height: 112px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
 .home-next h2,
@@ -625,7 +634,7 @@
 }
 
 .home-next > p {
-  max-width: 430px;
+  max-width: 640px;
   margin: 0;
   color: var(--color-muted);
   font-size: 13px;

@@ -36,12 +36,11 @@ export default function Home() {
         </div>
       </section>
       <section className="home-next page-shell">
-        <div>
-          <span className="eyebrow">A LITTLE ABOUT ME</span>
-          <h2>Curiosity first.<br /><span>Good work follows.</span></h2>
-        </div>
-        <p>I&apos;m a student and aspiring full-stack developer, learning by making practical things for the web. From thoughtful interfaces to useful APIs, I love the process of turning a rough idea into something real.</p>
-        <Link to="/about" className="text-link">More about me <ArrowRight size={17} /></Link>
+        <img className="home-portrait" src="/thumbnail.png" alt="Portrait of Subhrajeet Biswas" width={512} height={512}/>
+        <p>I'm Subhrajeet Biswas, a BCA student learning full-stack development. From thoughtful interfaces to useful APIs, I love the process of turning a rough idea into something real.</p>
+        <Link to="/about" className="text-link">
+          More about me <ArrowRight size={17} />
+        </Link>
       </section>
     </main>
   );
