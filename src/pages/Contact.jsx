@@ -1,10 +1,81 @@
 import { useRef, useState } from "react";
-import { EnvelopeSimple, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react";
+import {
+  Briefcase,
+  Check,
+  Code,
+  EnvelopeSimple,
+  GithubLogo,
+  Handshake,
+  LinkedinLogo,
+  MapPin,
+} from "@phosphor-icons/react";
 
 const initialForm = { name: "", email: "", subject: "", message: "" };
 const successMessage = "Message sent successfully! Thank you for reaching out. I'll get back to you soon.";
 const subjects = ["Collaboration", "Feedback", "Project Enquiry", "Opportunity", "Other"];
+const messageTemplates = [
+  {
+    id: "hiring",
+    label: "Interested in Hiring",
+    Icon: Briefcase,
+    message: `Hello Subhrajeet,
+
+I am interested in discussing a job opportunity with you.
+
+Position:
+Company:
+Job Type:
+Location / Work Mode:
+Required Skills:
+
+Additional Details:
+
+Looking forward to hearing from you.`,
+  },
+  {
+    id: "connect",
+    label: "Let's Connect",
+    Icon: Handshake,
+    message: `Hello Subhrajeet,
+
+I would like to connect with you and discuss the following:
+
+Topic of Discussion:
+Preferred Date:
+Preferred Time:
+
+Additional Details:
+
+Looking forward to connecting with you.`,
+  },
+  {
+    id: "website-development",
+    label: "Website Development",
+    Icon: Code,
+    message: `Hello Subhrajeet,
+
+I am interested in discussing a website development project with you.
+
+Business / Project Name:
+Website Type:
+Project Requirements:
+Estimated Budget:
+Expected Timeline:
+
+Additional Details:
+
+Looking forward to discussing the project with you.`,
+  },
+];
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
+function isUnfilledTemplateMessage(message) {
+  const normalizedMessage = message.replace(/\s+/g, " ").trim();
+  return messageTemplates.some(
+    ({ message: templateMessage }) =>
+      normalizedMessage === templateMessage.replace(/\s+/g, " ").trim(),
+  );
+}
 
 function validateForm(form) {
   const errors = {};
@@ -24,7 +95,9 @@ function validateForm(form) {
   if (!subjects.includes(form.subject)) errors.subject = "Please choose an enquiry type.";
 
   if (!message) errors.message = "Please enter a message.";
-  else if (message.length < 10 || message.length > 5000) {
+  else if (isUnfilledTemplateMessage(message)) {
+    errors.message = "Please add details to your message before sending.";
+  } else if (message.length < 10 || message.length > 5000) {
     errors.message = "Your message must be between 10 and 5,000 characters.";
   }
 
@@ -33,10 +106,12 @@ function validateForm(form) {
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const submittingRef = useRef(false);
+  const messageRef = useRef(null);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -48,6 +123,44 @@ export default function Contact() {
       return next;
     });
     setStatus({ type: "", message: "" });
+  }
+
+  function clearMessageError() {
+    setErrors((current) => {
+      if (!current.message) return current;
+      const next = { ...current };
+      delete next.message;
+      return next;
+    });
+  }
+
+  function selectTemplate(template) {
+    if (template.id === selectedTemplate) return;
+
+    const currentTemplate = messageTemplates.find(({ id }) => id === selectedTemplate);
+    const hasUnsentMessage = currentTemplate
+      ? form.message !== currentTemplate.message
+      : form.message.length > 0;
+
+    if (
+      hasUnsentMessage &&
+      !window.confirm("Selecting a different template will replace your current message. Continue?")
+    ) {
+      return;
+    }
+
+    setSelectedTemplate(template.id);
+    setForm((current) => ({ ...current, message: template.message }));
+    clearMessageError();
+    setStatus({ type: "", message: "" });
+  }
+
+  function clearMessage() {
+    setForm((current) => ({ ...current, message: "" }));
+    setSelectedTemplate(null);
+    clearMessageError();
+    setStatus({ type: "", message: "" });
+    messageRef.current?.focus();
   }
 
   async function submitForm(event) {
@@ -85,6 +198,7 @@ export default function Contact() {
         throw new Error(result.error || "Your message could not be sent. Please try again.");
       }
       setForm(initialForm);
+      setSelectedTemplate(null);
       setErrors({});
       setStatus({ type: "success", message: successMessage });
     } catch (error) {
@@ -154,9 +268,48 @@ export default function Contact() {
             </select>
             {errors.subject && <span className="field-error" id="subject-error">{errors.subject}</span>}
           </label>
+          <section className="message-template-section" aria-labelledby="message-template-title">
+            <div className="message-template-heading">
+              <div>
+                <h2 id="message-template-title">Choose a Message Template</h2>
+                <p>Select a template to get started, or write your own message.</p>
+              </div>
+              <button
+                type="button"
+                className="message-clear-button"
+                onClick={clearMessage}
+                disabled={submitting || (!form.message && !selectedTemplate)}
+              >
+                Clear Message
+              </button>
+            </div>
+            <div className="message-template-options">
+              {messageTemplates.map((template) => (
+                <button
+                  key={template.id}
+                  type="button"
+                  className="message-template-option"
+                  aria-pressed={selectedTemplate === template.id}
+                  onClick={() => selectTemplate(template)}
+                  disabled={submitting}
+                >
+                  <template.Icon size={18} aria-hidden="true" />
+                  <span className="message-template-option-label">{template.label}</span>
+                  {selectedTemplate === template.id && <Check size={16} aria-hidden="true" />}
+                </button>
+              ))}
+            </div>
+          </section>
           <label htmlFor="message">
             Message
-            <textarea {...fieldProps("message")} minLength={10} maxLength={5000} rows={6} placeholder="Tell me a little about it..." />
+            <textarea
+              {...fieldProps("message")}
+              ref={messageRef}
+              minLength={10}
+              maxLength={5000}
+              rows={6}
+              placeholder="Tell me a little about it..."
+            />
             {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
           </label>
           <div className="form-submit-row">
